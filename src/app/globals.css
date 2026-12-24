@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-forest: #173d32;
+  --color-deep: #102820;
+  --color-charcoal: #171917;
+  --color-beige: #f3efe6;
+  --color-soft: #faf9f5;
+  --color-gold: #b69a62;
+  --color-clay: #8f2f1d;
+
+  --font-display: var(--font-gloock), Georgia, serif;
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+
+  --text-hero: clamp(2.75rem, 7.2vw, 7.5rem);
+  --text-title: clamp(2.25rem, 5vw, 5rem);
+  --text-heading: clamp(1.75rem, 3vw, 3rem);
+  --text-lead: clamp(1.125rem, 1.35vw, 1.375rem);
+
+  --ease-leaf: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    background: var(--color-soft);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-soft);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-gold); color: var(--color-deep); }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  button, summary { cursor: pointer; }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 105rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 5.5rem);
+}
+
+@utility section-y {
+  padding-block: clamp(5rem, 10vw, 10rem);
+}
+
+@utility link-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  background: linear-gradient(currentColor, currentColor) left calc(50% + 0.85em) / 100% 1px no-repeat;
+  transition: background-size 0.45s var(--ease-leaf);
+  &:hover { background-size: 35% 1px; }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@keyframes settle { from { transform: scale(1.06); } }
+@utility animate-settle { animation: settle 2.6s var(--ease-leaf) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
